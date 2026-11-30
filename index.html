@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RaevYoU — отзывы покупателей</title>
+<meta name="description" content="Отзывы покупателей RaevYoU. Честные сделки, реальные оценки, скриншоты, анонимные отзывы.">
+<meta name="theme-color" content="#000000">
+<script>try{var m=localStorage.getItem('raev_mode');if(m)document.documentElement.dataset.mode=m}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-dot"></span>RaevYoU</a>
+  <div class="top-r"><a class="tg" href="https://t.me/RaevYoU" target="_blank" rel="noopener">Telegram</a><button class="ibtn" id="modeBtn" type="button" aria-label="Сменить тему"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button></div>
+</header>
+
+<main id="app">
+  <!-- ГЛАВНАЯ -->
+  <section class="tab" id="tab-home" hidden>
+    <div class="wrap">
+      <div class="statcard" id="stats">
+        <div class="who"><div class="ava"><img src="data:image/jpeg;base64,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" alt="RaevYoU" width="88" height="88"></div><span class="nick">RaevYoU</span></div>
+        <div class="score">
+          <div class="score-num"><span data-stat="avg">—</span><small>/ 5</small></div>
+          <div class="stars-row" data-stat="stars" aria-hidden="true"></div>
+          <div class="score-sub" data-stat="count">Пока нет отзывов</div>
+        </div>
+        <div class="cta">
+        <a class="btn btn-white" href="#reviews">Читать отзывы<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="btn btn-ghost" type="button" data-open-review>Написать отзыв</button>
+      </div>
+        <div class="stat-bars" id="statBars" aria-hidden="true"></div>
+        <div class="pair">
+          <div><b data-stat="pct">—</b><span>положительных<br>4–5 звёзд</span></div>
+          <div><b data-stat="five">—</b><span>оценок<br>«5 звёзд»</span></div>
+          <div><b data-stat="withphoto">—</b><span>отзывов<br>со скриншотом</span></div>
+        </div>
+        <div class="views" id="views" hidden>
+          <div><b data-view="views">—</b><span>заходов на сайт</span></div>
+          <div><b data-view="visitors">—</b><span>уникальных</span></div>
+          <div><b data-view="today">—</b><span>сегодня</span></div>
+        </div>
+      </div>
+
+      <div class="sec-head"><h2>Последние отзывы</h2><a href="#reviews">Все отзывы →</a></div>
+      <div class="list" id="latest"></div>
+
+      <div class="sec-head"><h2>Почему мне доверяют</h2></div>
+      <div class="feats">
+        <article class="feat"><span>01</span><h3>Честные сделки</h3><p>Условия обсуждаются заранее. Никаких скрытых платежей.</p></article>
+        <article class="feat"><span>02</span><h3>Открытые отзывы</h3><p>Любой покупатель оставляет оценку и скриншоты, всё видно сразу.</p></article>
+        <article class="feat"><span>03</span><h3>Свобода выбора</h3><p>Под псевдонимом или анонимно. Регистрация не нужна.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОТЗЫВЫ -->
+  <section class="tab" id="tab-reviews" hidden>
+    <div class="wrap">
+      <div class="page-head">
+        <p class="eyebrow">Что говорят покупатели</p>
+        <h1>Отзывы</h1>
+        <div class="mini"><span class="mini-star">★</span><b data-stat="avg-mini">—</b><i></i><span data-stat="count-mini">0 отзывов</span><i></i><span data-view="views-mini">— заходов</span></div>
+        <button class="btn btn-white btn-sm" type="button" data-open-review>Написать отзыв</button>
+      </div>
+      <div class="filters">
+        <div class="chips" id="chips"><button class="chip active" data-f="0" type="button">Все</button><button class="chip" data-f="5" type="button">5 ★</button><button class="chip" data-f="4" type="button">4 ★</button><button class="chip" data-f="3" type="button">3 ★</button><button class="chip" data-f="2" type="button">2 ★</button><button class="chip" data-f="1" type="button">1 ★</button></div>
+        <div class="chips" id="sorts"><button class="chip active" data-s="new" type="button">Новые</button><button class="chip" data-s="top" type="button">Полезные</button><button class="chip" data-s="photo" type="button">С фото</button></div>
+      </div>
+      <div class="list" id="list" aria-live="polite"></div>
+      <div class="more-wrap"><button class="btn btn-ghost" id="moreBtn" type="button" hidden>Показать ещё</button></div>
+    </div>
+  </section>
+
+  <!-- ГАРАНТИИ -->
+  <section class="tab" id="tab-guarantees" hidden>
+    <div class="wrap">
+      <div class="page-head"><p class="eyebrow">Безопасность покупки</p><h1>Гарантии</h1><p class="lead">Принципы, по которым я работаю с каждым покупателем.</p></div>
+      <div class="grid2">
+        <article class="card"><span class="num">01</span><h3>Понятные условия</h3><p>Цена, сроки и состав покупки фиксируются до оплаты. Всё, о чём договорились, выполняется.</p></article>
+        <article class="card"><span class="num">02</span><h3>Решение спорных вопросов</h3><p>Если что-то пошло не так, напишите, и мы вместе найдём решение. Каждое обращение рассматривается лично.</p></article>
+        <article class="card"><span class="num">03</span><h3>Поддержка после покупки</h3><p>Остались вопросы после сделки? Я на связи и помогу разобраться.</p></article>
+        <article class="card"><span class="num">04</span><h3>Открытая репутация</h3><p>Рейтинг складывается только из оценок покупателей. Любой может прочитать их и оставить свою.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАК РАБОТАЕТ -->
+  <section class="tab" id="tab-how" hidden>
+    <div class="wrap">
+      <div class="page-head"><p class="eyebrow">Простой путь</p><h1>Как это работает</h1><p class="lead">Четыре шага от знакомства до отзыва.</p></div>
+      <div class="steps">
+        <div class="step"><span>1</span><div><h3>Выбираете товар</h3><p>Определяетесь с тем, что хотите купить, и связываетесь для обсуждения деталей.</p></div></div>
+        <div class="step"><span>2</span><div><h3>Согласуем условия</h3><p>Цена, сроки, способ оплаты и получения: всё проговаривается заранее.</p></div></div>
+        <div class="step"><span>3</span><div><h3>Получаете товар</h3><p>Сделка проходит по договорённости. Если нужна помощь, я рядом.</p></div></div>
+        <div class="step"><span>4</span><div><h3>Оставляете отзыв</h3><p>Поставьте оценку, по желанию добавьте текст и до 3 скриншотов. Это занимает меньше минуты.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="tab" id="tab-faq" hidden>
+    <div class="wrap">
+      <div class="page-head"><p class="eyebrow">Ответы на вопросы</p><h1>FAQ</h1></div>
+      <div class="faq" id="faq">
+        <div class="qa"><button class="q" type="button" aria-expanded="false"><span>Как оставить отзыв?</span><i></i></button><div class="a"><div><p>Нажмите «Написать отзыв», введите имя, выберите оценку, при желании добавьте текст и до 3 скриншотов.</p></div></div></div>
+        <div class="qa"><button class="q" type="button" aria-expanded="false"><span>Нужна ли регистрация?</span><i></i></button><div class="a"><div><p>Нет. Достаточно указать любое имя или псевдоним, либо отметить «Оставить анонимно».</p></div></div></div>
+        <div class="qa"><button class="q" type="button" aria-expanded="false"><span>Что значит «анонимно»?</span><i></i></button><div class="a"><div><p>Имя не сохраняется и не показывается. Отзыв будет подписан как «Аноним».</p></div></div></div>
+        <div class="qa"><button class="q" type="button" aria-expanded="false"><span>Обязательно ли писать текст?</span><i></i></button><div class="a"><div><p>Нет, можно поставить только оценку. Текст и скриншоты по желанию.</p></div></div></div>
+        <div class="qa"><button class="q" type="button" aria-expanded="false"><span>Как считается рейтинг?</span><i></i></button><div class="a"><div><p>Рейтинг — среднее арифметическое всех оценок. Положительными считаются отзывы с оценкой 4 и 5 звёзд.</p></div></div></div>
+        <div class="qa"><button class="q" type="button" aria-expanded="false"><span>Можно ли изменить отзыв?</span><i></i></button><div class="a"><div><p>Да, с того же устройства, где он был оставлен: откройте «Написать отзыв», и вы увидите свой отзыв для правки.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><span>RaevYoU</span><span>© <span id="year"></span> Все права защищены</span></footer>
+
+<nav class="dock" id="dock" aria-label="Разделы сайта">
+  <span class="dock-ind" id="dockInd"></span>
+  <a href="#home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1h-4.5V14h-5v6.5H5a1 1 0 0 1-1-1z"/></svg><span>Главная</span></a>
+  <a href="#reviews" data-tab="reviews"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg><span>Отзывы</span></a>
+  <a href="#guarantees" data-tab="guarantees"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3 7.9-7.5 9.5-4.5-1.6-7.5-5-7.5-9.5V6z"/><path d="M8.7 12l2.4 2.4 4.3-4.6"/></svg><span>Гарантии</span></a>
+  <a href="#how" data-tab="how"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8 6h6a4 4 0 0 1 0 8h-4a4 4 0 0 0 0 8"/></svg><span>Процесс</span></a>
+  <a href="#faq" data-tab="faq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4M12 16.8v.1"/></svg><span>FAQ</span></a>
+</nav>
+
+<!-- ОКНО ОТЗЫВА -->
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-bg" data-close></div>
+  <div class="sheet">
+    <button class="x" type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="mForm">
+      <h2 id="mTitle">Ваш отзыв</h2>
+      <p class="m-sub">Расскажите, как прошла сделка</p>
+      <label class="lbl" for="fName">Имя или псевдоним</label>
+      <input class="field" id="fName" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Например, Алексей">
+      <label class="check"><input type="checkbox" id="fAnon"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Оставить анонимно</span></label>
+      <div class="lbl">Оценка</div>
+      <div class="stars-input" id="starsIn" role="radiogroup" aria-label="Оценка от 1 до 5"></div>
+      <div class="rate-label" id="rateLabel">Нажмите на звезду</div>
+      <label class="lbl" for="fProduct">Что покупали <span class="opt">необязательно</span></label>
+      <input class="field" id="fProduct" type="text" maxlength="40" autocomplete="off" placeholder="Например, номер +56">
+      <label class="lbl" for="fText">Подробный отзыв <span class="opt">необязательно</span></label>
+      <textarea class="field" id="fText" rows="4" maxlength="500" placeholder="Например: всё отлично, быстро и честно"></textarea>
+      <div class="counter" id="counter">0 / 500</div>
+      <div class="lbl">Скриншоты <span class="opt">до 3, для доверия</span></div>
+      <div class="shots" id="shots"></div>
+      <input type="file" id="fFile" accept="image/*" multiple hidden>
+      <p class="hint" id="fHint">Выберите оценку и введите имя (или отметьте анонимно)</p>
+      <button class="btn btn-white btn-block" id="fSubmit" type="button" disabled>Оставить отзыв</button>
+      <p class="form-error" id="fError" hidden></p>
+    </div>
+    <div class="m-done" id="mDone" hidden>
+      <div class="done-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>Спасибо за отзыв!</h2><p>Он уже появился на странице.</p>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lb" hidden><button class="x" type="button" id="lbX" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="lb-n prev" id="lbP" type="button" aria-label="Назад">‹</button><img id="lbImg" alt=""><button class="lb-n next" id="lbN" type="button" aria-label="Дальше">›</button><span class="lb-c" id="lbC"></span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<script src="supabase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
